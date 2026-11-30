@@ -10,37 +10,65 @@ interface DriveSliceSpec {
   expectedSha: string;
 }
 
-const DAY1_COVER_SPEC: DriveSliceSpec = {
-  driveId: "1GI_NPRuP0qBzL3TG9-JMNRKaiskxjc6F",
-  expectedBytes: 1860435,
-  expectedSha: "2e366d0f3df58ad53eaf9f93bdb6968e5019590a93add337725e509597520457",
-};
+interface SlicedReelSpec {
+  primaryName: string;
+  legacyAliasName: string;
+  totalBytes: number;
+  totalSha256: string;
+  bgmTitle: string;
+  slices: DriveSliceSpec[];
+}
 
-const DAY1_UHD_MP4_SLICES: DriveSliceSpec[] = [
+const DEC2026_REMASTERED_REELS: SlicedReelSpec[] = [
   {
-    driveId: "1m4prM3bF6qpxquKoB66J6im_90XWuSrT",
-    expectedBytes: 5900000,
-    expectedSha: "a6e60ea8c95bad0f8dda613bffdedf6c41886708fbaebf89910b2d8390184b48",
+    primaryName: "dec2026_main_reel_bgm02_uhd_60fps.mp4",
+    legacyAliasName: "dec2026_main_reel_uhd_60fps.mp4",
+    totalBytes: 16599446,
+    totalSha256: "2f2e824b642bbff73e74a0c73377f011a3415cd8c619f6eeafd5914febaba4c8",
+    bgmTitle: "02_Kinetic_Stomp_132bpm (Lyria 3.5 Zero-Vocal Master)",
+    slices: [
+      {
+        driveId: "1d2TQAsK8GRe3clcXFBvHJW9grCSxme9k",
+        expectedBytes: 5800000,
+        expectedSha: "778dc8bfbf974e25c100713fd2a72dadde5e7cf6bae10a1066e4fdc42beec909",
+      },
+      {
+        driveId: "1tMnU3gQf2SiVaJHDgONs3xz8bLaMiToe",
+        expectedBytes: 5800000,
+        expectedSha: "e0b930291c753237af928bdbb56b03176e3bed7bd53029a5eccccc8500fcfdb7",
+      },
+      {
+        driveId: "1qyvRiDWkm_EKsNszxJlU8bmRUr-_qYmA",
+        expectedBytes: 4999446,
+        expectedSha: "b413b3a8a5ef0d517a9bf884d61adfe0cde18d4ded093a554ab9695492cebf27",
+      },
+    ],
   },
   {
-    driveId: "1_Ta_Y3bT5NLi7mwKN530Ejpmpm9XZLJb",
-    expectedBytes: 5900000,
-    expectedSha: "adaf844e513c6546ce2c5d01f870893bb7a2c169b43afef1d5aaa5ab27ca81bc",
-  },
-  {
-    driveId: "1MJiSF74N_xPYMOk5dJl1mUVVMFGwEB9w",
-    expectedBytes: 5900000,
-    expectedSha: "1aa5aa78b0a7de0f4639e9b157c120c4548664a7197bc0748abedb8e2dfd357e",
-  },
-  {
-    driveId: "1hFfsQdbsZvlFP7pL7orXuAmSMqVcg3TG",
-    expectedBytes: 5726831,
-    expectedSha: "329f2fd09103a1010f1ce1a9ef9213efb2aac47c95483f3187ae79d43a01b4f4",
+    primaryName: "dec2026_sub_reel_bgm04_uhd_60fps.mp4",
+    legacyAliasName: "dec2026_sub_reel_uhd_60fps.mp4",
+    totalBytes: 16577353,
+    totalSha256: "d67a3cf1981ad906b2164fc2c082abbd026c1c287701a386865070dc9cdff64f",
+    bgmTitle: "04_Soft_Acoustic_98bpm (Lyria 3.5 Zero-Vocal Master)",
+    slices: [
+      {
+        driveId: "1uaT2yV4hSztUr7JHGD_JwpaNzakeLeo6",
+        expectedBytes: 5800000,
+        expectedSha: "c1df8fe1f90821382215b26891c942102e99fd9abc68bd56ed8982a1859f8303",
+      },
+      {
+        driveId: "1nSatsU4Bm2rL5OaglWRW5zOXvc8wMXyV",
+        expectedBytes: 5800000,
+        expectedSha: "6ec84d1c3b59ffe2cd975f47cb1d510ca611e21be266b59c7641cb0f53e54f8b",
+      },
+      {
+        driveId: "1Bh-nvbQiazn-Li5-T99d8HtoSg4eIfmQ",
+        expectedBytes: 4977353,
+        expectedSha: "be84af84b670a6542c27c81141503fa24ae89fa02a9a304704940a78aaacd8e0",
+      },
+    ],
   },
 ];
-
-const DAY1_UHD_TOTAL_BYTES = 23426831;
-const DAY1_UHD_TOTAL_SHA256 = "77ba441dc9641105b4d288f8450ea0c673374f8100d71852a0d30936ee5fb991";
 
 async function downloadDriveFile(id: string, expectedBytes?: number, expectedSha?: string): Promise<Buffer> {
   const urls = [
@@ -77,13 +105,14 @@ async function preserveExistingLiveAssets(outDir: string): Promise<void> {
     "compact_space_400kwh_cover_9x16.png",
     "compact_space_400kwh_uhd_60fps.mp4",
     "compact_space_400kwh_status.json",
+    "padding_loft_care_cover_9x16.png",
+    "padding_loft_care_uhd_60fps.mp4",
+    "padding_loft_care_status.json",
     "dec2026_main_img1_4x5.png",
     "dec2026_main_img2_4x5.png",
     "dec2026_sub_img1_4x5.png",
     "dec2026_main_cover_9x16.png",
     "dec2026_sub_cover_9x16.png",
-    "dec2026_main_reel_uhd_60fps.mp4",
-    "dec2026_sub_reel_uhd_60fps.mp4",
     "dec2026_status.json",
   ];
   for (const fn of existingFiles) {
@@ -102,47 +131,36 @@ async function preserveExistingLiveAssets(outDir: string): Promise<void> {
   }
 }
 
-async function publishDay1PaddingCareMaster(outDir: string): Promise<void> {
-  const coverBuf = await downloadDriveFile(
-    DAY1_COVER_SPEC.driveId,
-    DAY1_COVER_SPEC.expectedBytes,
-    DAY1_COVER_SPEC.expectedSha
-  );
-  const coverPath = path.join(outDir, "padding_loft_care_cover_9x16.png");
-  fs.writeFileSync(coverPath, coverBuf);
-  console.log(`Published padding_loft_care_cover_9x16.png (${coverBuf.length} bytes)`);
-
-  const sliceBuffers: Buffer[] = [];
-  for (let i = 0; i < DAY1_UHD_MP4_SLICES.length; i++) {
-    const s = DAY1_UHD_MP4_SLICES[i];
-    const b = await downloadDriveFile(s.driveId, s.expectedBytes, s.expectedSha);
-    sliceBuffers.push(b);
-    console.log(`Fetched lossless UHD slice #${i} (${b.length} bytes)`);
+async function publishRemasteredDec2026Reels(outDir: string): Promise<void> {
+  const published: Record<string, { bytes: number; sha256: string; bgm: string }> = {};
+  for (const spec of DEC2026_REMASTERED_REELS) {
+    const buffers: Buffer[] = [];
+    for (let i = 0; i < spec.slices.length; i++) {
+      const s = spec.slices[i];
+      const b = await downloadDriveFile(s.driveId, s.expectedBytes, s.expectedSha);
+      buffers.push(b);
+      console.log(`Fetched ${spec.primaryName} slice #${i} (${b.length} bytes)`);
+    }
+    const fullMp4 = Buffer.concat(buffers);
+    const fullSha = crypto.createHash("sha256").update(fullMp4).digest("hex");
+    if (fullMp4.length !== spec.totalBytes || fullSha !== spec.totalSha256) {
+      throw new Error(
+        `Integrity mismatch on ${spec.primaryName}: got bytes=${fullMp4.length} sha=${fullSha}, expected bytes=${spec.totalBytes} sha=${spec.totalSha256}`
+      );
+    }
+    fs.writeFileSync(path.join(outDir, spec.primaryName), fullMp4);
+    fs.writeFileSync(path.join(outDir, spec.legacyAliasName), fullMp4);
+    published[spec.primaryName] = { bytes: fullMp4.length, sha256: fullSha, bgm: spec.bgmTitle };
+    console.log(`Published ${spec.primaryName} (${fullMp4.length} bytes, sha256=${fullSha})`);
   }
-
-  const fullMp4 = Buffer.concat(sliceBuffers);
-  const fullSha = crypto.createHash("sha256").update(fullMp4).digest("hex");
-  if (fullMp4.length !== DAY1_UHD_TOTAL_BYTES || fullSha !== DAY1_UHD_TOTAL_SHA256) {
-    throw new Error(
-      `Lossless UHD MP4 integrity mismatch: got bytes=${fullMp4.length} sha=${fullSha}, expected bytes=${DAY1_UHD_TOTAL_BYTES} sha=${DAY1_UHD_TOTAL_SHA256}`
-    );
-  }
-
-  const mp4Path = path.join(outDir, "padding_loft_care_uhd_60fps.mp4");
-  fs.writeFileSync(mp4Path, fullMp4);
 
   fs.writeFileSync(
-    path.join(outDir, "padding_loft_care_status.json"),
+    path.join(outDir, "dec2026_bgm_v2_status.json"),
     JSON.stringify(
       {
         ok: true,
-        grade: "UHD_BROADCAST_MASTER",
-        bytes: fullMp4.length,
-        sha256: fullSha,
-        coverBytes: coverBuf.length,
-        coverSha256: DAY1_COVER_SPEC.expectedSha,
-        scheduledFor: "2026-12-01T18:30:00+09:00",
-        bgmSource: "Google Flow Music (Lyria 3.5) Warm French Lounge fresh instrumental + winter garment Foley/UI SFX (zero narration)",
+        grade: "UHD_60FPS_LOSSLESS_LYRIA35_ZERO_VOCAL",
+        reels: published,
         updatedAt: new Date().toISOString(),
       },
       null,
@@ -150,7 +168,6 @@ async function publishDay1PaddingCareMaster(outDir: string): Promise<void> {
     ),
     "utf-8"
   );
-  console.log(`Published padding_loft_care_uhd_60fps.mp4 (${fullMp4.length} bytes, sha256=${fullSha})`);
 }
 
 async function main(): Promise<void> {
@@ -158,7 +175,7 @@ async function main(): Promise<void> {
   fs.mkdirSync(outDir, { recursive: true });
 
   await preserveExistingLiveAssets(outDir);
-  await publishDay1PaddingCareMaster(outDir);
+  await publishRemasteredDec2026Reels(outDir);
 }
 
 main().catch((err: unknown) => {
