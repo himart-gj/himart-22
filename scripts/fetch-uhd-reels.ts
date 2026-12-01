@@ -1,26 +1,37 @@
-import { execFileSync, execSync } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 
 const LIVE_PAGES_BASE = "https://himart-gj.github.io/himart-22/reels";
 
-interface RemoteAssetSpec {
+interface DriveSliceSpec {
   driveId: string;
   expectedBytes: number;
   expectedSha: string;
 }
 
-const MAIN_BG_SPEC: RemoteAssetSpec = {
-  driveId: "1_ZufHh5DgKJAHVnMyJWJEZHbJ_Je16sN",
-  expectedBytes: 645316,
-  expectedSha: "2f3a3b83dcda3b9138c39384cbd4c6dbdd9e3c88d0cd85f8202395846b9bc1d1",
+interface SlicedReelSpec {
+  fileName: string;
+  totalBytes: number;
+  totalSha256: string;
+  slices: DriveSliceSpec[];
+}
+
+const DAY2_SLEEP_MAT_COVER: DriveSliceSpec = {
+  driveId: "1vnrqLDY2-8kUhBZuNQUqWXiIWAsSb9wb",
+  expectedBytes: 1438030,
+  expectedSha: "fe242f42d19b811a76f2c99e60392c26b0729df7f850b7bc3da488f58ebafbf2",
 };
 
-const SUB_BG_SPEC: RemoteAssetSpec = {
-  driveId: "1UTKk4lSoJDKjEpsZzqAZETpjmE2V6TaU",
-  expectedBytes: 625450,
-  expectedSha: "f1e708f0348015fa920be2a6f5482a3bcb07a03df70e1db7fa73c523d047f829",
+const DAY2_SLEEP_MAT_REEL: SlicedReelSpec = {
+  fileName: "20261202_sleep_mat_37c_uhd_60fps.mp4",
+  totalBytes: 12783264,
+  totalSha256: "de111483dd2c0183546a3e20cc3240f16afefe88ffd27c1599eaed1931952c59",
+  slices: [
+    { driveId: "1cb1_Cqnf3r-DldC0XnaQfjYDb5XaQHVW", expectedBytes: 4600000, expectedSha: "b220fae1da37e81d7a88b9c9f8507eb705a337187e3f1e98a2e3ebfc947f3cfb" },
+    { driveId: "1Zhsvk8rTw4m0eNZWaBa1Yyf8bhg6iARL", expectedBytes: 4600000, expectedSha: "4b26af45a2198abea9d6658b3507c4bb480b74a9a91d4eb3fa5e0b8872ec1c25" },
+    { driveId: "1QeWCy-_kVIObCIvuUpfi48VBQEqolCJf", expectedBytes: 3583264, expectedSha: "1461678e746da3e20dc017b0274b4c114719b6011f081d48194bcd0bcd34a4e0" }
+  ],
 };
 
 async function downloadDriveFile(id: string, expectedBytes?: number, expectedSha?: string): Promise<Buffer> {
@@ -45,16 +56,6 @@ async function downloadDriveFile(id: string, expectedBytes?: number, expectedSha
   throw new Error(`Failed to fetch Drive asset ${id}`);
 }
 
-async function fetchLiveUrlBuffer(url: string): Promise<Buffer> {
-  for (let attempt = 1; attempt <= 4; attempt++) {
-    const resp = await fetch(url, { redirect: "follow" });
-    if (!resp.ok) continue;
-    const buf = Buffer.from(await resp.arrayBuffer());
-    if (buf.length > 1000) return buf;
-  }
-  throw new Error(`Failed to fetch live URL: ${url}`);
-}
-
 async function preserveExistingLiveAssets(outDir: string): Promise<void> {
   const existingFiles = [
     "dishwasher_washer_care_uhd_60fps.mp4",
@@ -71,10 +72,23 @@ async function preserveExistingLiveAssets(outDir: string): Promise<void> {
     "padding_loft_care_cover_9x16.png",
     "padding_loft_care_uhd_60fps.mp4",
     "padding_loft_care_status.json",
+    "dec2026_main_img1_clean_4x5.png",
+    "dec2026_main_img1_4x5.png",
+    "dec2026_main_img2_clean_4x5.png",
+    "dec2026_main_img2_4x5.png",
+    "dec2026_main_cover_clean_9x16.png",
+    "dec2026_main_cover_9x16.png",
     "dec2026_sub_img1_4x5.png",
     "dec2026_sub_cover_9x16.png",
+    "dec2026_main_reel_clean_uhd_60fps.mp4",
+    "dec2026_main_reel_bgm02_uhd_60fps.mp4",
+    "dec2026_main_reel_uhd_60fps.mp4",
+    "dec2026_sub_reel_clean_uhd_60fps.mp4",
+    "dec2026_sub_reel_bgm04_uhd_60fps.mp4",
+    "dec2026_sub_reel_uhd_60fps.mp4",
     "dec2026_status.json",
     "dec2026_bgm_v2_status.json",
+    "dec2026_clean_v3_status.json",
   ];
   for (const fn of existingFiles) {
     try {
@@ -92,64 +106,53 @@ async function preserveExistingLiveAssets(outDir: string): Promise<void> {
   }
 }
 
-function ensureCleanRenderEnv(): void {
-  execSync(
-    "sudo sed -i 's|azure.archive.ubuntu.com|archive.ubuntu.com|g' /etc/apt/sources.list /etc/apt/sources.list.d/*.sources /etc/apt/sources.list.d/*.list 2>/dev/null || true && sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg python3-venv fonts-noto-cjk",
-    { stdio: "inherit" }
+async function publishDay2SleepMatUhdAssets(outDir: string): Promise<void> {
+  const coverBuf = await downloadDriveFile(
+    DAY2_SLEEP_MAT_COVER.driveId,
+    DAY2_SLEEP_MAT_COVER.expectedBytes,
+    DAY2_SLEEP_MAT_COVER.expectedSha
   );
-  if (!fs.existsSync("/tmp/clean_reel_venv/bin/python")) {
-    execSync(
-      "python3 -m venv /tmp/clean_reel_venv && /tmp/clean_reel_venv/bin/pip install --quiet playwright pillow numpy opencv-python-headless",
-      { stdio: "inherit" }
+  fs.writeFileSync(path.join(outDir, "20261202_sleep_mat_37c_cover_9x16.png"), coverBuf);
+
+  const buffers: Buffer[] = [];
+  for (let i = 0; i < DAY2_SLEEP_MAT_REEL.slices.length; i++) {
+    const s = DAY2_SLEEP_MAT_REEL.slices[i];
+    const b = await downloadDriveFile(s.driveId, s.expectedBytes, s.expectedSha);
+    buffers.push(b);
+  }
+  const fullMp4 = Buffer.concat(buffers);
+  const fullSha = crypto.createHash("sha256").update(fullMp4).digest("hex");
+  if (fullMp4.length !== DAY2_SLEEP_MAT_REEL.totalBytes || fullSha !== DAY2_SLEEP_MAT_REEL.totalSha256) {
+    throw new Error(
+      `Integrity mismatch on ${DAY2_SLEEP_MAT_REEL.fileName}: got bytes=${fullMp4.length} sha=${fullSha}`
     );
   }
-}
-
-async function buildCleanDec2026Assets(outDir: string): Promise<void> {
-  const mainAudioSrc = "/tmp/src_main_bgm02.mp4";
-  const subAudioSrc = "/tmp/src_sub_bgm04.mp4";
-  fs.writeFileSync(mainAudioSrc, await fetchLiveUrlBuffer(`${LIVE_PAGES_BASE}/dec2026_main_reel_bgm02_uhd_60fps.mp4`));
-  fs.writeFileSync(subAudioSrc, await fetchLiveUrlBuffer(`${LIVE_PAGES_BASE}/dec2026_sub_reel_bgm04_uhd_60fps.mp4`));
-
-  const mainBgPath = "/tmp/dec2026_main_bg.jpg";
-  const subBgPath = "/tmp/dec2026_sub_bg.jpg";
+  fs.writeFileSync(path.join(outDir, DAY2_SLEEP_MAT_REEL.fileName), fullMp4);
   fs.writeFileSync(
-    mainBgPath,
-    await downloadDriveFile(MAIN_BG_SPEC.driveId, MAIN_BG_SPEC.expectedBytes, MAIN_BG_SPEC.expectedSha)
+    path.join(outDir, "20261202_sleep_mat_37c_status.json"),
+    JSON.stringify(
+      {
+        ok: true,
+        scheduledFor: "2026-12-02T19:00:00+09:00",
+        videoBytes: fullMp4.length,
+        videoSha256: fullSha,
+        coverBytes: coverBuf.length,
+        coverSha256: DAY2_SLEEP_MAT_COVER.expectedSha,
+        flowClips: ["s1_winter_bedroom_lamp", "s2_carbon_mat_macro", "s3_pillow_safe_morning"],
+      },
+      null,
+      2
+    ),
+    "utf-8"
   );
-  fs.writeFileSync(
-    subBgPath,
-    await downloadDriveFile(SUB_BG_SPEC.driveId, SUB_BG_SPEC.expectedBytes, SUB_BG_SPEC.expectedSha)
-  );
-
-  ensureCleanRenderEnv();
-
-  const scriptPath = path.join(process.cwd(), "scripts", "build_clean_dec_meta_ads_ci.py");
-  execFileSync(
-    "/tmp/clean_reel_venv/bin/python",
-    [
-      scriptPath,
-      "--out-dir",
-      outDir,
-      "--main-bg",
-      mainBgPath,
-      "--sub-bg",
-      subBgPath,
-      "--main-audio-src",
-      mainAudioSrc,
-      "--sub-audio-src",
-      subAudioSrc,
-    ],
-    { stdio: "inherit" }
-  );
+  console.log(`Published ${DAY2_SLEEP_MAT_REEL.fileName} (${fullMp4.length} bytes, sha256=${fullSha})`);
 }
 
 async function main(): Promise<void> {
   const outDir = path.join(process.cwd(), "dist", "reels");
   fs.mkdirSync(outDir, { recursive: true });
-
   await preserveExistingLiveAssets(outDir);
-  await buildCleanDec2026Assets(outDir);
+  await publishDay2SleepMatUhdAssets(outDir);
 }
 
 main().catch((err: unknown) => {
