@@ -17,20 +17,20 @@ interface SlicedReelSpec {
   slices: DriveSliceSpec[];
 }
 
-const DAY2_SLEEP_MAT_COVER: DriveSliceSpec = {
-  driveId: "1vnrqLDY2-8kUhBZuNQUqWXiIWAsSb9wb",
-  expectedBytes: 1438030,
-  expectedSha: "fe242f42d19b811a76f2c99e60392c26b0729df7f850b7bc3da488f58ebafbf2",
+const DAY3_AIR_CARE_COVER: DriveSliceSpec = {
+  driveId: "1wJhw2MYI7_71nSPRyaUMpzK_2BZ-_eO5",
+  expectedBytes: 1326156,
+  expectedSha: "6331a625ec73cafa7c9590144eb3b54f863862111ff13a1065bae01f52474b35",
 };
 
-const DAY2_SLEEP_MAT_REEL: SlicedReelSpec = {
-  fileName: "20261202_sleep_mat_37c_uhd_60fps.mp4",
-  totalBytes: 12783264,
-  totalSha256: "de111483dd2c0183546a3e20cc3240f16afefe88ffd27c1599eaed1931952c59",
+const DAY3_AIR_CARE_REEL: SlicedReelSpec = {
+  fileName: "20261203_air_care_uhd_60fps.mp4",
+  totalBytes: 13025630,
+  totalSha256: "7daf930a9d78f5cf03ee4d34451d378c9b6953589c894275315208bfb92fe1a4",
   slices: [
-    { driveId: "1cb1_Cqnf3r-DldC0XnaQfjYDb5XaQHVW", expectedBytes: 4600000, expectedSha: "b220fae1da37e81d7a88b9c9f8507eb705a337187e3f1e98a2e3ebfc947f3cfb" },
-    { driveId: "1Zhsvk8rTw4m0eNZWaBa1Yyf8bhg6iARL", expectedBytes: 4600000, expectedSha: "4b26af45a2198abea9d6658b3507c4bb480b74a9a91d4eb3fa5e0b8872ec1c25" },
-    { driveId: "1QeWCy-_kVIObCIvuUpfi48VBQEqolCJf", expectedBytes: 3583264, expectedSha: "1461678e746da3e20dc017b0274b4c114719b6011f081d48194bcd0bcd34a4e0" }
+    { driveId: "1ee4lgw69nsDsT9VF7soR0RqqhpMT4A-K", expectedBytes: 4600000, expectedSha: "80519b310a2d9724f94e0c8a0b475d60ec8d5e128762254cc3f10a4469b55c9d" },
+    { driveId: "1RculnxQVYCWj9DphmxeTx2UTDlKJAAuW", expectedBytes: 4600000, expectedSha: "4baf09e8aff9cbe273ad3d48b3e9fc61e9e0bd85faa8c1382eb9d3a092671ca0" },
+    { driveId: "1grCmpWoFLkCp-wEQi5FdC62jzT_WQPmf", expectedBytes: 3825630, expectedSha: "b74d75e7932fb6b4192c57d0b937c1c982aef3b974931834167b470b784d703f" },
   ],
 };
 
@@ -89,6 +89,9 @@ async function preserveExistingLiveAssets(outDir: string): Promise<void> {
     "dec2026_status.json",
     "dec2026_bgm_v2_status.json",
     "dec2026_clean_v3_status.json",
+    "20261202_sleep_mat_37c_cover_9x16.png",
+    "20261202_sleep_mat_37c_uhd_60fps.mp4",
+    "20261202_sleep_mat_37c_status.json",
   ];
   for (const fn of existingFiles) {
     try {
@@ -106,53 +109,57 @@ async function preserveExistingLiveAssets(outDir: string): Promise<void> {
   }
 }
 
-async function publishDay2SleepMatUhdAssets(outDir: string): Promise<void> {
+async function publishDay3AirCareUhdAssets(outDir: string): Promise<void> {
   const coverBuf = await downloadDriveFile(
-    DAY2_SLEEP_MAT_COVER.driveId,
-    DAY2_SLEEP_MAT_COVER.expectedBytes,
-    DAY2_SLEEP_MAT_COVER.expectedSha
+    DAY3_AIR_CARE_COVER.driveId,
+    DAY3_AIR_CARE_COVER.expectedBytes,
+    DAY3_AIR_CARE_COVER.expectedSha
   );
-  fs.writeFileSync(path.join(outDir, "20261202_sleep_mat_37c_cover_9x16.png"), coverBuf);
+  fs.writeFileSync(path.join(outDir, "20261203_air_care_cover_9x16.png"), coverBuf);
 
   const buffers: Buffer[] = [];
-  for (let i = 0; i < DAY2_SLEEP_MAT_REEL.slices.length; i++) {
-    const s = DAY2_SLEEP_MAT_REEL.slices[i];
+  for (let i = 0; i < DAY3_AIR_CARE_REEL.slices.length; i++) {
+    const s = DAY3_AIR_CARE_REEL.slices[i];
     const b = await downloadDriveFile(s.driveId, s.expectedBytes, s.expectedSha);
     buffers.push(b);
   }
   const fullMp4 = Buffer.concat(buffers);
   const fullSha = crypto.createHash("sha256").update(fullMp4).digest("hex");
-  if (fullMp4.length !== DAY2_SLEEP_MAT_REEL.totalBytes || fullSha !== DAY2_SLEEP_MAT_REEL.totalSha256) {
+  if (fullMp4.length !== DAY3_AIR_CARE_REEL.totalBytes || fullSha !== DAY3_AIR_CARE_REEL.totalSha256) {
     throw new Error(
-      `Integrity mismatch on ${DAY2_SLEEP_MAT_REEL.fileName}: got bytes=${fullMp4.length} sha=${fullSha}`
+      `Integrity mismatch on ${DAY3_AIR_CARE_REEL.fileName}: got bytes=${fullMp4.length} sha=${fullSha}`
     );
   }
-  fs.writeFileSync(path.join(outDir, DAY2_SLEEP_MAT_REEL.fileName), fullMp4);
+  fs.writeFileSync(path.join(outDir, DAY3_AIR_CARE_REEL.fileName), fullMp4);
   fs.writeFileSync(
-    path.join(outDir, "20261202_sleep_mat_37c_status.json"),
+    path.join(outDir, "20261203_air_care_status.json"),
     JSON.stringify(
       {
         ok: true,
-        scheduledFor: "2026-12-02T19:00:00+09:00",
+        scheduledFor: "2026-12-03T12:00:00+09:00",
         videoBytes: fullMp4.length,
         videoSha256: fullSha,
         coverBytes: coverBuf.length,
-        coverSha256: DAY2_SLEEP_MAT_COVER.expectedSha,
-        flowClips: ["s1_winter_bedroom_lamp", "s2_carbon_mat_macro", "s3_pillow_safe_morning"],
+        coverSha256: DAY3_AIR_CARE_COVER.expectedSha,
+        flowClips: [
+          "s1_ultrasonic_mist_sensor_red_1080p",
+          "s2_pure_steam_kettle_glow_1080p",
+          "s3_spaced_aircare_harmony_1080p",
+        ],
       },
       null,
       2
     ),
     "utf-8"
   );
-  console.log(`Published ${DAY2_SLEEP_MAT_REEL.fileName} (${fullMp4.length} bytes, sha256=${fullSha})`);
+  console.log(`Published ${DAY3_AIR_CARE_REEL.fileName} (${fullMp4.length} bytes, sha256=${fullSha})`);
 }
 
 async function main(): Promise<void> {
   const outDir = path.join(process.cwd(), "dist", "reels");
   fs.mkdirSync(outDir, { recursive: true });
   await preserveExistingLiveAssets(outDir);
-  await publishDay2SleepMatUhdAssets(outDir);
+  await publishDay3AirCareUhdAssets(outDir);
 }
 
 main().catch((err: unknown) => {
