@@ -17,20 +17,21 @@ interface SlicedReelSpec {
   slices: DriveSliceSpec[];
 }
 
-const DAY9_BATHROOM_COVER: DriveSliceSpec = {
-  driveId: "160hm4xaOmZc6QhZjy2VIIzdZZQmzZXb-",
-  expectedBytes: 120437,
-  expectedSha: "1bee0e9027536e5752fe51dee80da2cbe4479ca7487ffe39b268da9200d30ab6",
+const DAY10_PLUX_COVER: DriveSliceSpec = {
+  driveId: "18e_uQQI9SN_c8TwSTgu4LUNR9SAxqvJI",
+  expectedBytes: 252177,
+  expectedSha: "68c477fef4205702d1d2863593b21274493e823bcb1bb32bca03440be4abace2",
 };
 
-const DAY9_BATHROOM_REEL: SlicedReelSpec = {
-  fileName: "20261209_bathroom_heater_uhd_60fps.mp4",
-  totalBytes: 10433768,
-  totalSha256: "13d71c468a58752ca488950a7e7c26ea7007d17eebf18fd847ebc993ca7ab747",
+const DAY10_PLUX_REEL: SlicedReelSpec = {
+  fileName: "20261210_plux_1plus1_uhd_60fps.mp4",
+  totalBytes: 15929122,
+  totalSha256: "284fddae79d129a47b669ec607da70abe8bf3e234ae11837e9e31c200d20fbca",
   slices: [
-    { driveId: "1KnAHjEo93kU00ND1EcYkW03FElw-1CtM", expectedBytes: 4500000, expectedSha: "b30326d72c08cbb7d56b554c2f8aa17f7a151d84197d59eb90689aacca235a50" },
-    { driveId: "1H2InW6g1tFgfY9eDHGpnWo4l_irkiTNh", expectedBytes: 4500000, expectedSha: "21eee4a216f8d6bebb503d993703c4c5da22659bfd1a9c86fad14444227c3122" },
-    { driveId: "1O022XqhLqT3UFPw51jl7rP5HRz8wmSY8", expectedBytes: 1433768, expectedSha: "05c6ea231417373edde161555df9f3d33821e8f20d186c086ec0e51bc0d85870" },
+    { driveId: "1mBFYRwT7EK7CeFWRaLn9Fh667EG7eoiI", expectedBytes: 4500000, expectedSha: "94697df6d4ec35a01820f9b2ff93bc6e290103465efd6e92dea6fb916cc52ec5" },
+    { driveId: "1OyTbUhPuut3SnIYSzuuOMgTRVJRSJ-Sh", expectedBytes: 4500000, expectedSha: "953f091b861ec8307bebb0bf6308ef6cfff9b2bfa385b4c7f7362645c27f50b9" },
+    { driveId: "154S7jMy3vtL0WWDO8I6GyGyE-wmo5zFC", expectedBytes: 4500000, expectedSha: "25a5e3dcdf1ba41ea801b7ef152cba1a22e0b5f41a0b3a538c0b60b520794cfc" },
+    { driveId: "1nKbRpg70_A4tbnBe73O23brvN0I4vlYs", expectedBytes: 2429122, expectedSha: "2dc2aeefc603c212d2731e25c336542190b1c0da2f91282d17274bc21b320add" },
   ],
 };
 
@@ -101,6 +102,9 @@ async function preserveExistingLiveAssets(outDir: string): Promise<void> {
     "20261205_hairdryer_holidaygift_cover_9x16.png",
     "20261205_hairdryer_holidaygift_uhd_60fps.mp4",
     "20261205_hairdryer_holidaygift_status.json",
+    "20261209_bathroom_heater_cover_9x16.png",
+    "20261209_bathroom_heater_uhd_60fps.mp4",
+    "20261209_bathroom_heater_status.json",
   ];
   for (const fn of existingFiles) {
     try {
@@ -118,53 +122,45 @@ async function preserveExistingLiveAssets(outDir: string): Promise<void> {
   }
 }
 
-async function publishDay9BathroomUhdAssets(outDir: string): Promise<void> {
+async function publishDay10PluxUhdAssets(outDir: string): Promise<void> {
   const coverBuf = await downloadDriveFile(
-    DAY9_BATHROOM_COVER.driveId,
-    DAY9_BATHROOM_COVER.expectedBytes,
-    DAY9_BATHROOM_COVER.expectedSha
+    DAY10_PLUX_COVER.driveId,
+    DAY10_PLUX_COVER.expectedBytes,
+    DAY10_PLUX_COVER.expectedSha
   );
-  fs.writeFileSync(path.join(outDir, "20261209_bathroom_heater_cover_9x16.png"), coverBuf);
+  fs.writeFileSync(path.join(outDir, "20261210_plux_1plus1_cover_9x16.jpg"), coverBuf);
 
   const buffers: Buffer[] = [];
-  for (let i = 0; i < DAY9_BATHROOM_REEL.slices.length; i++) {
-    const s = DAY9_BATHROOM_REEL.slices[i];
+  for (let i = 0; i < DAY10_PLUX_REEL.slices.length; i++) {
+    const s = DAY10_PLUX_REEL.slices[i];
     const b = await downloadDriveFile(s.driveId, s.expectedBytes, s.expectedSha);
     buffers.push(b);
   }
   const fullMp4 = Buffer.concat(buffers);
   const fullSha = crypto.createHash("sha256").update(fullMp4).digest("hex");
-  if (fullMp4.length !== DAY9_BATHROOM_REEL.totalBytes || fullSha !== DAY9_BATHROOM_REEL.totalSha256) {
+  if (fullMp4.length !== DAY10_PLUX_REEL.totalBytes || fullSha !== DAY10_PLUX_REEL.totalSha256) {
     throw new Error(
-      `Integrity mismatch on ${DAY9_BATHROOM_REEL.fileName}: got bytes=${fullMp4.length} sha=${fullSha}`
+      `Integrity mismatch on ${DAY10_PLUX_REEL.fileName}: got bytes=${fullMp4.length} sha=${fullSha}`
     );
   }
-  fs.writeFileSync(path.join(outDir, DAY9_BATHROOM_REEL.fileName), fullMp4);
+  fs.writeFileSync(path.join(outDir, DAY10_PLUX_REEL.fileName), fullMp4);
   fs.writeFileSync(
-    path.join(outDir, "20261209_bathroom_heater_status.json"),
+    path.join(outDir, "20261210_plux_1plus1_status.json"),
     JSON.stringify(
-      {
-        ok: true,
-        scheduledFor: "2026-12-09T15:22:00+09:00",
-        videoBytes: fullMp4.length,
-        videoSha256: fullSha,
-        coverBytes: coverBuf.length,
-        coverSha256: DAY9_BATHROOM_COVER.expectedSha,
-        style: "swiss_kinetic_cutout_no_vo_v2",
-      },
+      {\n        ok: true,\n        scheduledFor: "2026-12-10T10:23:00+09:00",\n        videoBytes: fullMp4.length,\n        videoSha256: fullSha,\n        coverBytes: coverBuf.length,\n        coverSha256: DAY10_PLUX_COVER.expectedSha,\n        style: "gallery_white_dual_cutout_v3",\n      },
       null,
       2
     ),
     "utf-8"
   );
-  console.log(`Published ${DAY9_BATHROOM_REEL.fileName} (${fullMp4.length} bytes, sha256=${fullSha})`);
+  console.log(`Published ${DAY10_PLUX_REEL.fileName} (${fullMp4.length} bytes, sha256=${fullSha})`);
 }
 
 async function main(): Promise<void> {
   const outDir = path.join(process.cwd(), "dist", "reels");
   fs.mkdirSync(outDir, { recursive: true });
   await preserveExistingLiveAssets(outDir);
-  await publishDay9BathroomUhdAssets(outDir);
+  await publishDay10PluxUhdAssets(outDir);
 }
 
 main().catch((err: unknown) => {
