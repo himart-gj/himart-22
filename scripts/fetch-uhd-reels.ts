@@ -147,7 +147,15 @@ async function publishDay10PluxUhdAssets(outDir: string): Promise<void> {
   fs.writeFileSync(
     path.join(outDir, "20261210_plux_1plus1_status.json"),
     JSON.stringify(
-      {\n        ok: true,\n        scheduledFor: "2026-12-10T10:23:00+09:00",\n        videoBytes: fullMp4.length,\n        videoSha256: fullSha,\n        coverBytes: coverBuf.length,\n        coverSha256: DAY10_PLUX_COVER.expectedSha,\n        style: "gallery_white_dual_cutout_v3",\n      },
+      {
+        ok: true,
+        scheduledFor: "2026-12-10T10:23:00+09:00",
+        videoBytes: fullMp4.length,
+        videoSha256: fullSha,
+        coverBytes: coverBuf.length,
+        coverSha256: DAY10_PLUX_COVER.expectedSha,
+        style: "gallery_white_dual_cutout_v3",
+      },
       null,
       2
     ),
