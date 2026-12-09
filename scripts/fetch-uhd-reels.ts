@@ -17,20 +17,20 @@ interface SlicedReelSpec {
   slices: DriveSliceSpec[];
 }
 
-const DAY5_HAIRDRYER_COVER: DriveSliceSpec = {
-  driveId: "1npzA-S4728zozszRUrju7MtQ1ua8tmYp",
-  expectedBytes: 1289060,
-  expectedSha: "1fc4c318d331b26f468ffbbc78dcaae01f5f5e9782b49d833fd0e15781d7655c",
+const DAY9_BATHROOM_COVER: DriveSliceSpec = {
+  driveId: "160hm4xaOmZc6QhZjy2VIIzdZZQmzZXb-",
+  expectedBytes: 120437,
+  expectedSha: "1bee0e9027536e5752fe51dee80da2cbe4479ca7487ffe39b268da9200d30ab6",
 };
 
-const DAY5_HAIRDRYER_REEL: SlicedReelSpec = {
-  fileName: "20261205_hairdryer_holidaygift_uhd_60fps.mp4",
-  totalBytes: 12969394,
-  totalSha256: "f5901c6ed89c80461f1edf5aec751ce02da39a3c8cd039d08a66d59bf833bbb2",
+const DAY9_BATHROOM_REEL: SlicedReelSpec = {
+  fileName: "20261209_bathroom_heater_uhd_60fps.mp4",
+  totalBytes: 10433768,
+  totalSha256: "13d71c468a58752ca488950a7e7c26ea7007d17eebf18fd847ebc993ca7ab747",
   slices: [
-    { driveId: "1NXKREHBaoZ9nRju77q0tDiKOe135jC3s", expectedBytes: 4600000, expectedSha: "de537e029cc80a0588849cba18a8a50c3b34dca43a0254f21a7e62b2f37e9300" },
-    { driveId: "1RwmtL1WCM-yRi9ARLRDGh4dhyJGod7GX", expectedBytes: 4600000, expectedSha: "d7429e44e5beaf95c04a51108304f90df641742b0ee72f46d67db8caf5eb33b1" },
-    { driveId: "11tPkuqTIIprjPl2orpIzD0ss4bZX1L9m", expectedBytes: 3769394, expectedSha: "916c93c7739160efb54a96a47f16cea6e93812f4e3ad96f5c4fb997d883d2412" },
+    { driveId: "1KnAHjEo93kU00ND1EcYkW03FElw-1CtM", expectedBytes: 4500000, expectedSha: "b30326d72c08cbb7d56b554c2f8aa17f7a151d84197d59eb90689aacca235a50" },
+    { driveId: "1H2InW6g1tFgfY9eDHGpnWo4l_irkiTNh", expectedBytes: 4500000, expectedSha: "21eee4a216f8d6bebb503d993703c4c5da22659bfd1a9c86fad14444227c3122" },
+    { driveId: "1O022XqhLqT3UFPw51jl7rP5HRz8wmSY8", expectedBytes: 1433768, expectedSha: "05c6ea231417373edde161555df9f3d33821e8f20d186c086ec0e51bc0d85870" },
   ],
 };
 
@@ -98,6 +98,9 @@ async function preserveExistingLiveAssets(outDir: string): Promise<void> {
     "20261204_airfryer_homeparty_cover_9x16.png",
     "20261204_airfryer_homeparty_uhd_60fps.mp4",
     "20261204_airfryer_homeparty_status.json",
+    "20261205_hairdryer_holidaygift_cover_9x16.png",
+    "20261205_hairdryer_holidaygift_uhd_60fps.mp4",
+    "20261205_hairdryer_holidaygift_status.json",
   ];
   for (const fn of existingFiles) {
     try {
@@ -115,57 +118,53 @@ async function preserveExistingLiveAssets(outDir: string): Promise<void> {
   }
 }
 
-async function publishDay5HairdryerUhdAssets(outDir: string): Promise<void> {
+async function publishDay9BathroomUhdAssets(outDir: string): Promise<void> {
   const coverBuf = await downloadDriveFile(
-    DAY5_HAIRDRYER_COVER.driveId,
-    DAY5_HAIRDRYER_COVER.expectedBytes,
-    DAY5_HAIRDRYER_COVER.expectedSha
+    DAY9_BATHROOM_COVER.driveId,
+    DAY9_BATHROOM_COVER.expectedBytes,
+    DAY9_BATHROOM_COVER.expectedSha
   );
-  fs.writeFileSync(path.join(outDir, "20261205_hairdryer_holidaygift_cover_9x16.png"), coverBuf);
+  fs.writeFileSync(path.join(outDir, "20261209_bathroom_heater_cover_9x16.png"), coverBuf);
 
   const buffers: Buffer[] = [];
-  for (let i = 0; i < DAY5_HAIRDRYER_REEL.slices.length; i++) {
-    const s = DAY5_HAIRDRYER_REEL.slices[i];
+  for (let i = 0; i < DAY9_BATHROOM_REEL.slices.length; i++) {
+    const s = DAY9_BATHROOM_REEL.slices[i];
     const b = await downloadDriveFile(s.driveId, s.expectedBytes, s.expectedSha);
     buffers.push(b);
   }
   const fullMp4 = Buffer.concat(buffers);
   const fullSha = crypto.createHash("sha256").update(fullMp4).digest("hex");
-  if (fullMp4.length !== DAY5_HAIRDRYER_REEL.totalBytes || fullSha !== DAY5_HAIRDRYER_REEL.totalSha256) {
+  if (fullMp4.length !== DAY9_BATHROOM_REEL.totalBytes || fullSha !== DAY9_BATHROOM_REEL.totalSha256) {
     throw new Error(
-      `Integrity mismatch on ${DAY5_HAIRDRYER_REEL.fileName}: got bytes=${fullMp4.length} sha=${fullSha}`
+      `Integrity mismatch on ${DAY9_BATHROOM_REEL.fileName}: got bytes=${fullMp4.length} sha=${fullSha}`
     );
   }
-  fs.writeFileSync(path.join(outDir, DAY5_HAIRDRYER_REEL.fileName), fullMp4);
+  fs.writeFileSync(path.join(outDir, DAY9_BATHROOM_REEL.fileName), fullMp4);
   fs.writeFileSync(
-    path.join(outDir, "20261205_hairdryer_holidaygift_status.json"),
+    path.join(outDir, "20261209_bathroom_heater_status.json"),
     JSON.stringify(
       {
         ok: true,
-        scheduledFor: "2026-12-05T11:00:00+09:00",
+        scheduledFor: "2026-12-09T15:22:00+09:00",
         videoBytes: fullMp4.length,
         videoSha256: fullSha,
         coverBytes: coverBuf.length,
-        coverSha256: DAY5_HAIRDRYER_COVER.expectedSha,
-        flowClips: [
-          "s1_magnetic_nozzle_jet_wind_1080p",
-          "s2_scalp_55c_distance_glow_1080p",
-          "s3_holiday_vanity_gift_trio_1080p",
-        ],
+        coverSha256: DAY9_BATHROOM_COVER.expectedSha,
+        style: "swiss_kinetic_cutout_no_vo_v2",
       },
       null,
       2
     ),
     "utf-8"
   );
-  console.log(`Published ${DAY5_HAIRDRYER_REEL.fileName} (${fullMp4.length} bytes, sha256=${fullSha})`);
+  console.log(`Published ${DAY9_BATHROOM_REEL.fileName} (${fullMp4.length} bytes, sha256=${fullSha})`);
 }
 
 async function main(): Promise<void> {
   const outDir = path.join(process.cwd(), "dist", "reels");
   fs.mkdirSync(outDir, { recursive: true });
   await preserveExistingLiveAssets(outDir);
-  await publishDay5HairdryerUhdAssets(outDir);
+  await publishDay9BathroomUhdAssets(outDir);
 }
 
 main().catch((err: unknown) => {
