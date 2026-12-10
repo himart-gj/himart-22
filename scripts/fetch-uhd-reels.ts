@@ -25,6 +25,18 @@ interface TrilogyReelSpec {
 
 const SUB_HERO_IMAGES: NamedAssetSpec[] = [
   {
+    "fileName": "dec2026_sub_preed_v4_01_keyart_4x5.png",
+    "driveId": "1U9o1pXbrUr0MaJveGFZXjbbY1t7vdR_i",
+    "expectedBytes": 2309058,
+    "expectedSha": "66a2714c41d6e7da6383162faf5524536f2ddfafe0227bcd14e0800a291445af"
+  },
+  {
+    "fileName": "dec2026_sub_preed_v4_02_compare_4x5.png",
+    "driveId": "10TLQwtQ_FWoPciHyckKtLLx9y0EYWhFD",
+    "expectedBytes": 1420258,
+    "expectedSha": "0c779f6196810305a262a46eb3a643cf27675bb07ae40fdf4aeca74ac939df3c"
+  },
+  {
     "fileName": "sub_hero_roborock.jpg",
     "driveId": "17840t8F-EKMqP-2QLt9UFT3voxUIVf79",
     "expectedBytes": 32853,
@@ -63,6 +75,44 @@ const SUB_HERO_IMAGES: NamedAssetSpec[] = [
 ];
 
 const SUB_TRILOGY_REELS: TrilogyReelSpec[] = [
+  {
+    "fileName": "dec2026_sub_preed_v4_03_reel_uhd_60fps.mp4",
+    "totalBytes": 21180111,
+    "totalSha256": "7ffcf803bfb453338b2f9b1a3626cb14e408c28b3c09ab09cd2152e697a967fe",
+    "coverFileName": "dec2026_sub_preed_v4_04_cover_9x16.png",
+    "cover": {
+      "driveId": "1j1N2-ioSLxfXoc9g6AO6JNVXq_8n6odu",
+      "expectedBytes": 1127560,
+      "expectedSha": "eda77e26579571550a04ea8a201b37961eab6f92a93ca9330d1661bcc48b78e9"
+    },
+    "slices": [
+      {
+        "driveId": "1oBZQvhrWE2y1dlbzWMfCwg6HhatIYtcS",
+        "expectedBytes": 4500000,
+        "expectedSha": "6867c8bf3b4d950da5c0c1616d46913d364e76b04b08849f6ae7cadd8e79354b"
+      },
+      {
+        "driveId": "1itpgteoheGm_tdk1pHEcH8Z5k6LdogR8",
+        "expectedBytes": 4500000,
+        "expectedSha": "d0ec4656362538f0863d49f65ce55f7db6232188ec48614751075971717938d3"
+      },
+      {
+        "driveId": "18ezKYwUcMVR5yBl9fJqHh4dD9oHIAak0",
+        "expectedBytes": 4500000,
+        "expectedSha": "162d3dc4c950a83dd35e629fbde38ecc158d994a712d32dc16a6a11aa212e73a"
+      },
+      {
+        "driveId": "14TNzmxn7y0Gj9RgVREIRF0dcIRE7W9rY",
+        "expectedBytes": 4500000,
+        "expectedSha": "5d3c747de196f36a65adb59a03c70352c1552d427d3e1d81f5a6584fa81c5271"
+      },
+      {
+        "driveId": "1mnRp9EJDhIBOd4KGLYz61hUQEgw0bW8l",
+        "expectedBytes": 3180111,
+        "expectedSha": "3e054ac9415a7f7ee380b34f6abfb9b920a7b9793c2b4456c6fd9361467bb68e"
+      }
+    ]
+  },
   {
     "fileName": "20261211_apt_brandweek_cabinet_uhd_60fps.mp4",
     "totalBytes": 15533760,
@@ -290,6 +340,8 @@ async function preserveExistingLiveAssets(outDir: string): Promise<void> {
     "20261210_plux_1plus1_cover_9x16.jpg",
     "20261210_plux_1plus1_uhd_60fps.mp4",
     "20261210_plux_1plus1_status.json",
+    "20261211_apt_brandweek_cabinet_cover_9x16.jpg",
+    "20261211_apt_brandweek_cabinet_uhd_60fps.mp4",
     "20261212_sub_ep1_cover_9x16.png",
     "20261212_sub_ep1_0won_allcare_uhd_60fps.mp4",
     "20261213_sub_ep2_cover_9x16.png",
@@ -358,6 +410,51 @@ async function publishSubTrilogyUhdAssets(outDir: string): Promise<void> {
   fs.writeFileSync(
     path.join(outDir, "20261212_sub_trilogy_status.json"),
     JSON.stringify({ ok: true, updatedAt: new Date().toISOString(), items: summary }, null, 2),
+    "utf-8"
+  );
+  fs.writeFileSync(
+    path.join(outDir, "dec2026_sub_preed_v4_status.json"),
+    JSON.stringify(
+      {
+        ok: true,
+        bundle: "dec2026-sub-preed-v4-uhd",
+        updatedAt: new Date().toISOString(),
+        cdnBase: LIVE_PAGES_BASE,
+        assets: [
+          {
+            slot: "01_keyart_4x5_2x_retina",
+            url: `${LIVE_PAGES_BASE}/dec2026_sub_preed_v4_01_keyart_4x5.png`,
+            dimensions: "2160x2700",
+            bytes: 2309058,
+            sha256: "66a2714c41d6e7da6383162faf5524536f2ddfafe0227bcd14e0800a291445af"
+          },
+          {
+            slot: "02_compare_4x5_2x_retina",
+            url: `${LIVE_PAGES_BASE}/dec2026_sub_preed_v4_02_compare_4x5.png`,
+            dimensions: "2160x2700",
+            bytes: 1420258,
+            sha256: "0c779f6196810305a262a46eb3a643cf27675bb07ae40fdf4aeca74ac939df3c"
+          },
+          {
+            slot: "03_reel_9x16_4k_supersampled_uhd_60fps",
+            url: `${LIVE_PAGES_BASE}/dec2026_sub_preed_v4_03_reel_uhd_60fps.mp4`,
+            dimensions: "1080x1920@60fps",
+            videoBitrateKbps: 9309,
+            bytes: 21180111,
+            sha256: "7ffcf803bfb453338b2f9b1a3626cb14e408c28b3c09ab09cd2152e697a967fe"
+          },
+          {
+            slot: "04_cover_9x16_4k_supersampled",
+            url: `${LIVE_PAGES_BASE}/dec2026_sub_preed_v4_04_cover_9x16.png`,
+            dimensions: "1080x1920",
+            bytes: 1127560,
+            sha256: "eda77e26579571550a04ea8a201b37961eab6f92a93ca9330d1661bcc48b78e9"
+          }
+        ]
+      },
+      null,
+      2
+    ),
     "utf-8"
   );
 }
