@@ -64,6 +64,39 @@ const SUB_HERO_IMAGES: NamedAssetSpec[] = [
 
 const SUB_TRILOGY_REELS: TrilogyReelSpec[] = [
   {
+    "fileName": "20261211_apt_brandweek_cabinet_uhd_60fps.mp4",
+    "totalBytes": 15533760,
+    "totalSha256": "67f4ee0888912e90dd0d51da6cd0989344c85e34a238262d55b85787c720cd56",
+    "coverFileName": "20261211_apt_brandweek_cabinet_cover_9x16.jpg",
+    "cover": {
+      "driveId": "1XjaNCemC5ch1TUwyeOARx6qvmjrcTKAS",
+      "expectedBytes": 186811,
+      "expectedSha": "acc3e1e171734b4f565de1e4fcf25924bde9d5eb72b5a51dc0b24eea614a7db3"
+    },
+    "slices": [
+      {
+        "driveId": "1h1oBrBZKNP8QDuucHVm2WzsDP1XDKoiu",
+        "expectedBytes": 4500000,
+        "expectedSha": "33ab00dddf9bed4e3a5f19e2035720504daeb433643747428141146709f930ca"
+      },
+      {
+        "driveId": "1Bz_3W4CzCzohzqDKqBtoOFSWnSm_BDqZ",
+        "expectedBytes": 4500000,
+        "expectedSha": "7a05fe3977a8f844cdd9dfc30cd4d839bb40861fa12fe2b8ea78f2abb64d8cf1"
+      },
+      {
+        "driveId": "10Tk5NRx8q410Lb70a6cwzl3dVUf-NYBx",
+        "expectedBytes": 4500000,
+        "expectedSha": "3802de8856b1cd33357d9b9cb9daa7fd255d571d516f5a1c47704c91c41848ba"
+      },
+      {
+        "driveId": "1w69CrDTCrnA_cmSVdusJyJRd_V3LSJFc",
+        "expectedBytes": 2033760,
+        "expectedSha": "fc361d7d06b55de5ffece3e348384568d1ca40294492e4d1dd0edcb9d5cca734"
+      }
+    ]
+  },
+  {
     "fileName": "20261212_sub_ep1_0won_allcare_uhd_60fps.mp4",
     "totalBytes": 19468568,
     "totalSha256": "8d87b0c56f2cf06b30fa13ed5d366daebf71665fab9c5d44c7c5cdf17b095bde",
@@ -257,6 +290,13 @@ async function preserveExistingLiveAssets(outDir: string): Promise<void> {
     "20261210_plux_1plus1_cover_9x16.jpg",
     "20261210_plux_1plus1_uhd_60fps.mp4",
     "20261210_plux_1plus1_status.json",
+    "20261212_sub_ep1_cover_9x16.png",
+    "20261212_sub_ep1_0won_allcare_uhd_60fps.mp4",
+    "20261213_sub_ep2_cover_9x16.png",
+    "20261213_sub_ep2_nocard_roborock_uhd_60fps.mp4",
+    "20261214_sub_ep3_cover_9x16.png",
+    "20261214_sub_ep3_refund_1080m_uhd_60fps.mp4",
+    "20261212_sub_trilogy_status.json",
   ];
   for (const fn of existingFiles) {
     try {
