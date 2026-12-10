@@ -10,30 +10,179 @@ interface DriveSliceSpec {
   expectedSha: string;
 }
 
-interface SlicedReelSpec {
+interface NamedAssetSpec extends DriveSliceSpec {
+  fileName: string;
+}
+
+interface TrilogyReelSpec {
   fileName: string;
   totalBytes: number;
   totalSha256: string;
+  coverFileName: string;
+  cover: DriveSliceSpec;
   slices: DriveSliceSpec[];
 }
 
-const DAY10_PLUX_COVER: DriveSliceSpec = {
-  driveId: "18e_uQQI9SN_c8TwSTgu4LUNR9SAxqvJI",
-  expectedBytes: 252177,
-  expectedSha: "68c477fef4205702d1d2863593b21274493e823bcb1bb32bca03440be4abace2",
-};
+const SUB_HERO_IMAGES: NamedAssetSpec[] = [
+  {
+    "fileName": "sub_hero_roborock.jpg",
+    "driveId": "17840t8F-EKMqP-2QLt9UFT3voxUIVf79",
+    "expectedBytes": 32853,
+    "expectedSha": "a15864fa42be17d814c226c01fe00fa386e0148d0644087e3024c06d24f7e3d8"
+  },
+  {
+    "fileName": "sub_hero_bespoke4d.jpg",
+    "driveId": "1la6em7uJbRoYBzFrVAq14_ZOTli07cUl",
+    "expectedBytes": 12170,
+    "expectedSha": "ccebc4abb87404b08ecc8866a9474365f0b1a6d6836558625747539d13a3c261"
+  },
+  {
+    "fileName": "sub_hero_washcombo.jpg",
+    "driveId": "1c_X9TpKbiEI5JTT5Baj1mhVg1mACbaPs",
+    "expectedBytes": 24624,
+    "expectedSha": "1c9436d29ebf571504651e912432fd2431b8c168183edfde41827db73add5a06"
+  },
+  {
+    "fileName": "sub_hero_oled65.jpg",
+    "driveId": "17PveUHo7TSAv3RRzG-e91KwptFtdfzdQ",
+    "expectedBytes": 39168,
+    "expectedSha": "37f72fa0c7753a6c3b9aedd123c5e5d7749392cf8a177270dbeaacc7d4799a81"
+  },
+  {
+    "fileName": "sub_hero_cordless.jpg",
+    "driveId": "1vn-oox-yTB7K1CBNfkO5IWtXRJhJuJ80",
+    "expectedBytes": 14270,
+    "expectedSha": "e0a755cbefa5a8d2a84c0e100107670b6d080f57d9843e0a0e5525ac0b46ccbf"
+  },
+  {
+    "fileName": "sub_hero_cuckoo_ih.jpg",
+    "driveId": "1MoLleT2d1CrgpvTcJ7fPdmF2c_BZsXNV",
+    "expectedBytes": 19788,
+    "expectedSha": "bfb22a4352ba2efe818fe3fc82cce8c4190a6f6e531df031aa820f1bb043668d"
+  }
+];
 
-const DAY10_PLUX_REEL: SlicedReelSpec = {
-  fileName: "20261210_plux_1plus1_uhd_60fps.mp4",
-  totalBytes: 15929122,
-  totalSha256: "284fddae79d129a47b669ec607da70abe8bf3e234ae11837e9e31c200d20fbca",
-  slices: [
-    { driveId: "1mBFYRwT7EK7CeFWRaLn9Fh667EG7eoiI", expectedBytes: 4500000, expectedSha: "94697df6d4ec35a01820f9b2ff93bc6e290103465efd6e92dea6fb916cc52ec5" },
-    { driveId: "1OyTbUhPuut3SnIYSzuuOMgTRVJRSJ-Sh", expectedBytes: 4500000, expectedSha: "953f091b861ec8307bebb0bf6308ef6cfff9b2bfa385b4c7f7362645c27f50b9" },
-    { driveId: "154S7jMy3vtL0WWDO8I6GyGyE-wmo5zFC", expectedBytes: 4500000, expectedSha: "25a5e3dcdf1ba41ea801b7ef152cba1a22e0b5f41a0b3a538c0b60b520794cfc" },
-    { driveId: "1nKbRpg70_A4tbnBe73O23brvN0I4vlYs", expectedBytes: 2429122, expectedSha: "2dc2aeefc603c212d2731e25c336542190b1c0da2f91282d17274bc21b320add" },
-  ],
-};
+const SUB_TRILOGY_REELS: TrilogyReelSpec[] = [
+  {
+    "fileName": "20261212_sub_ep1_0won_allcare_uhd_60fps.mp4",
+    "totalBytes": 19468568,
+    "totalSha256": "8d87b0c56f2cf06b30fa13ed5d366daebf71665fab9c5d44c7c5cdf17b095bde",
+    "coverFileName": "20261212_sub_ep1_cover_9x16.png",
+    "cover": {
+      "driveId": "1e2VEN7QxjbK24g2eKLbDTYXelGGPK86L",
+      "expectedBytes": 725691,
+      "expectedSha": "bb6d41811347ec741a3528b8c96803b43736a13dde019be7b4c5cbb21f30e546"
+    },
+    "slices": [
+      {
+        "driveId": "1jwz1T9C3HpXPDtkXXiz5W-lz1zeJdJ7w",
+        "expectedBytes": 4500000,
+        "expectedSha": "1af23414513448d6db53e7b7c60d414216293511edaa15edd65eb1c5614c73f5"
+      },
+      {
+        "driveId": "11Wgf_407y7boUoPY78r4cvKMpEV56e3s",
+        "expectedBytes": 4500000,
+        "expectedSha": "953f765a47ea9d601cb90bfa01b881496ca244489b71e0373e7d15e5c5c4b20a"
+      },
+      {
+        "driveId": "1iB-YO17dzQjAqdreXHPgA4CBuU0LayjD",
+        "expectedBytes": 4500000,
+        "expectedSha": "eb245bfc6367801efd60db500312c057a19b4c56ce4774bfe5c0644521e4256b"
+      },
+      {
+        "driveId": "1V-Yqw1FhZmnaKy8N-yPUAiZ6v-j6I57n",
+        "expectedBytes": 4500000,
+        "expectedSha": "1850dac34ea8834cb7a9c798eb8d79ba5662282b4de6eb7050bf912052271f10"
+      },
+      {
+        "driveId": "1VHO9L1tfiiEsWRAZ3voCRNlq3qDEJCbz",
+        "expectedBytes": 1468568,
+        "expectedSha": "c0b0b4dfd0ca6f8f552af111cd4783aa8addeed0b3c3f2bb15a662607330ceae"
+      }
+    ]
+  },
+  {
+    "fileName": "20261213_sub_ep2_nocard_roborock_uhd_60fps.mp4",
+    "totalBytes": 20859314,
+    "totalSha256": "26bd6fbfcdf449400e6b11abc3a7793d604c329b87d456529427c3d037a3de34",
+    "coverFileName": "20261213_sub_ep2_cover_9x16.png",
+    "cover": {
+      "driveId": "1yK5cLeRLf8R0vTftLJkM_e6gysBCZY8o",
+      "expectedBytes": 560134,
+      "expectedSha": "b96941252f14325f43218a5eb4d4f229528ae642c6c89be17762311015806360"
+    },
+    "slices": [
+      {
+        "driveId": "1RHnqetx18GHODIvkt3PL2ktHGkFWVw6p",
+        "expectedBytes": 4500000,
+        "expectedSha": "74ec312d55050d3c89ca74744f84dc6dce45a41c87ab311fa33562aa8da97b30"
+      },
+      {
+        "driveId": "1qQ_HV_tPmsTDwuWMoNci1aKS0wkFJIk1",
+        "expectedBytes": 4500000,
+        "expectedSha": "997f80348c8bf79d32cb63df933227e67989489587ab7cbcb623b371ed64a30d"
+      },
+      {
+        "driveId": "1E6YzgGlN9DUSybPmWNG7dUBJkDTbk2AP",
+        "expectedBytes": 4500000,
+        "expectedSha": "ac84a9d762833d601fb7e0fcbe67823d8883d01160d8d179a84a103235873e1c"
+      },
+      {
+        "driveId": "1W926ygBp19L1Ab0BR1C1RGWnQ0Cid1vN",
+        "expectedBytes": 4500000,
+        "expectedSha": "f1be26a70d4ef2ec7a83eea6517040bc56e26f544aed36dbda94a53a0c8f2baf"
+      },
+      {
+        "driveId": "1vLWL4rm3FbTY0EzGc5qqMv1CST39Zavw",
+        "expectedBytes": 2859314,
+        "expectedSha": "39ec0eddf8ee63a587dfc6c26f3b5d6e027ba35d5ee49bda278e63d8ff72936a"
+      }
+    ]
+  },
+  {
+    "fileName": "20261214_sub_ep3_refund_1080m_uhd_60fps.mp4",
+    "totalBytes": 24656811,
+    "totalSha256": "a39dd36543be263e7c2c9413f9c243aab309ee59b6ffa09ffff1a2f283b6f8cf",
+    "coverFileName": "20261214_sub_ep3_cover_9x16.png",
+    "cover": {
+      "driveId": "19fv041Pc0g9pb8vV4DgZhlO_dBDfgdo0",
+      "expectedBytes": 1101228,
+      "expectedSha": "e13632a0ff4a13fee170a7708e183d99f7be80df41439542448741996e0c72f7"
+    },
+    "slices": [
+      {
+        "driveId": "1TEqyVM5j-eN0ONfie3s-DEkZPXcHWuhK",
+        "expectedBytes": 4500000,
+        "expectedSha": "3dd9ca804f71a8584c74eb8e6addc310216df4901894db493ae437c00a096b51"
+      },
+      {
+        "driveId": "1XMReWWRtxFiOSeuLYsqTcHbKYCn6-RGz",
+        "expectedBytes": 4500000,
+        "expectedSha": "1faf90a9b49fbc96f0fcf5802c14adc5e57933b4ad9dc89bec64509942d27718"
+      },
+      {
+        "driveId": "1m7DXxNJtv5UKfSoKu4C1FruOQVWK2yyW",
+        "expectedBytes": 4500000,
+        "expectedSha": "91e3798c11151e7b0b9e97f26049fae66a93ac9bb1cd938f677ad15c1bf85908"
+      },
+      {
+        "driveId": "1W4ZPCQVtVpf6IPDiw79uC3JcejwwaJBb",
+        "expectedBytes": 4500000,
+        "expectedSha": "610557168e5fd2dccd84d30bc1161a3cc37ab7844d744142bfd34b8c09fd5b94"
+      },
+      {
+        "driveId": "144on2M34nCdOrHBypuHF0oprT9f0m6fE",
+        "expectedBytes": 4500000,
+        "expectedSha": "7cd7406c10a1c3a97aa78bdd3112b7bd4996f75efde1e65672f13d2fe048df99"
+      },
+      {
+        "driveId": "15zz8cPMCj60-38k2vHLw69oWN62G-3wE",
+        "expectedBytes": 2156811,
+        "expectedSha": "3b933cb312060da566b1d03a05b0f93613a431c9475928bc943548215dde233a"
+      }
+    ]
+  }
+];
 
 async function downloadDriveFile(id: string, expectedBytes?: number, expectedSha?: string): Promise<Buffer> {
   const urls = [
@@ -51,7 +200,7 @@ async function downloadDriveFile(id: string, expectedBytes?: number, expectedSha
         const digest = crypto.createHash("sha256").update(buf).digest("hex");
         if (digest !== expectedSha) continue;
       }
-      if (buf.length > 10000) return buf;
+      if (buf.length > 1000) return buf;
     }
   }
   throw new Error(`Failed to fetch Drive asset ${id}`);
@@ -105,6 +254,9 @@ async function preserveExistingLiveAssets(outDir: string): Promise<void> {
     "20261209_bathroom_heater_cover_9x16.png",
     "20261209_bathroom_heater_uhd_60fps.mp4",
     "20261209_bathroom_heater_status.json",
+    "20261210_plux_1plus1_cover_9x16.jpg",
+    "20261210_plux_1plus1_uhd_60fps.mp4",
+    "20261210_plux_1plus1_status.json",
   ];
   for (const fn of existingFiles) {
     try {
@@ -122,53 +274,60 @@ async function preserveExistingLiveAssets(outDir: string): Promise<void> {
   }
 }
 
-async function publishDay10PluxUhdAssets(outDir: string): Promise<void> {
-  const coverBuf = await downloadDriveFile(
-    DAY10_PLUX_COVER.driveId,
-    DAY10_PLUX_COVER.expectedBytes,
-    DAY10_PLUX_COVER.expectedSha
-  );
-  fs.writeFileSync(path.join(outDir, "20261210_plux_1plus1_cover_9x16.jpg"), coverBuf);
+async function publishSubHeroImages(outDir: string): Promise<void> {
+  for (const item of SUB_HERO_IMAGES) {
+    const buf = await downloadDriveFile(item.driveId, item.expectedBytes, item.expectedSha);
+    fs.writeFileSync(path.join(outDir, item.fileName), buf);
+    console.log(`Published hero image ${item.fileName} (${buf.length} bytes)`);
+  }
+}
 
-  const buffers: Buffer[] = [];
-  for (let i = 0; i < DAY10_PLUX_REEL.slices.length; i++) {
-    const s = DAY10_PLUX_REEL.slices[i];
-    const b = await downloadDriveFile(s.driveId, s.expectedBytes, s.expectedSha);
-    buffers.push(b);
-  }
-  const fullMp4 = Buffer.concat(buffers);
-  const fullSha = crypto.createHash("sha256").update(fullMp4).digest("hex");
-  if (fullMp4.length !== DAY10_PLUX_REEL.totalBytes || fullSha !== DAY10_PLUX_REEL.totalSha256) {
-    throw new Error(
-      `Integrity mismatch on ${DAY10_PLUX_REEL.fileName}: got bytes=${fullMp4.length} sha=${fullSha}`
+async function publishSubTrilogyUhdAssets(outDir: string): Promise<void> {
+  const summary: Array<Record<string, unknown>> = [];
+  for (const reel of SUB_TRILOGY_REELS) {
+    const coverBuf = await downloadDriveFile(
+      reel.cover.driveId,
+      reel.cover.expectedBytes,
+      reel.cover.expectedSha
     );
+    fs.writeFileSync(path.join(outDir, reel.coverFileName), coverBuf);
+
+    const buffers: Buffer[] = [];
+    for (const s of reel.slices) {
+      const b = await downloadDriveFile(s.driveId, s.expectedBytes, s.expectedSha);
+      buffers.push(b);
+    }
+    const fullMp4 = Buffer.concat(buffers);
+    const fullSha = crypto.createHash("sha256").update(fullMp4).digest("hex");
+    if (fullMp4.length !== reel.totalBytes || fullSha !== reel.totalSha256) {
+      throw new Error(
+        `Integrity mismatch on ${reel.fileName}: got bytes=${fullMp4.length} sha=${fullSha}`
+      );
+    }
+    fs.writeFileSync(path.join(outDir, reel.fileName), fullMp4);
+    summary.push({
+      fileName: reel.fileName,
+      videoBytes: fullMp4.length,
+      videoSha256: fullSha,
+      coverFileName: reel.coverFileName,
+      coverBytes: coverBuf.length,
+      coverSha256: reel.cover.expectedSha,
+    });
+    console.log(`Published ${reel.fileName} (${fullMp4.length} bytes, sha256=${fullSha})`);
   }
-  fs.writeFileSync(path.join(outDir, DAY10_PLUX_REEL.fileName), fullMp4);
   fs.writeFileSync(
-    path.join(outDir, "20261210_plux_1plus1_status.json"),
-    JSON.stringify(
-      {
-        ok: true,
-        scheduledFor: "2026-12-10T10:23:00+09:00",
-        videoBytes: fullMp4.length,
-        videoSha256: fullSha,
-        coverBytes: coverBuf.length,
-        coverSha256: DAY10_PLUX_COVER.expectedSha,
-        style: "gallery_white_dual_cutout_v3",
-      },
-      null,
-      2
-    ),
+    path.join(outDir, "20261212_sub_trilogy_status.json"),
+    JSON.stringify({ ok: true, updatedAt: new Date().toISOString(), items: summary }, null, 2),
     "utf-8"
   );
-  console.log(`Published ${DAY10_PLUX_REEL.fileName} (${fullMp4.length} bytes, sha256=${fullSha})`);
 }
 
 async function main(): Promise<void> {
   const outDir = path.join(process.cwd(), "dist", "reels");
   fs.mkdirSync(outDir, { recursive: true });
   await preserveExistingLiveAssets(outDir);
-  await publishDay10PluxUhdAssets(outDir);
+  await publishSubHeroImages(outDir);
+  await publishSubTrilogyUhdAssets(outDir);
 }
 
 main().catch((err: unknown) => {
