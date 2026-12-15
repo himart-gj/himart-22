@@ -292,6 +292,29 @@ const SUB_TRILOGY_REELS: TrilogyReelSpec[] = [
         "expectedSha": "024ba3d0c4d4c5925d2599e690487991239fc412c57f7443b9e1b6260812e959"
       }
     ]
+  },
+  {
+    "fileName": "20261216_soomgo_homeservice_uhd_60fps.mp4",
+    "totalBytes": 10772893,
+    "totalSha256": "36fedc0471536397142d48830f3f793b9e16139772c8ec8314bf97291106d592",
+    "coverFileName": "20261216_soomgo_homeservice_cover_9x16.png",
+    "cover": {
+      "driveId": "1tmyM1VJ0cu6Qqb5B_OQTlOYz727Vqhus",
+      "expectedBytes": 1760598,
+      "expectedSha": "1a62e052db2e773b103b472fb13ba042b8a2405aa8f9eafeb8ccbdf5fc19abf1"
+    },
+    "slices": [
+      {
+        "driveId": "1Wri_PV4JjF4plZ22M546Nwq8_FtEkmNQ",
+        "expectedBytes": 5500000,
+        "expectedSha": "b672d2badce95c4d54bd94b60cffa1090517b45e5c2c443cfb309d647b4e1ef9"
+      },
+      {
+        "driveId": "1BBlLGr7yHPTnDvlHfWLfx3wvXzIxiM5F",
+        "expectedBytes": 5272893,
+        "expectedSha": "66caf30f904637a1a3eb9bf0cc5a3a7cbbc32cf23e9b7fab96d16138f9973361"
+      }
+    ]
   }
 ];
 
@@ -378,6 +401,8 @@ async function preserveExistingLiveAssets(outDir: string): Promise<void> {
     "20261214_sub_ep3_refund_1080m_uhd_60fps.mp4",
     "20261215_holiday_gift_homecafe_cover_9x16.jpg",
     "20261215_holiday_gift_homecafe_uhd_60fps.mp4",
+    "20261216_soomgo_homeservice_cover_9x16.png",
+    "20261216_soomgo_homeservice_uhd_60fps.mp4",
     "20261212_sub_trilogy_status.json",
   ];
   for (const fn of existingFiles) {
