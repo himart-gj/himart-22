@@ -76,6 +76,29 @@ const SUB_HERO_IMAGES: NamedAssetSpec[] = [
 
 const SUB_TRILOGY_REELS: TrilogyReelSpec[] = [
   {
+    "fileName": "20261217_switch2_holiday_uhd_60fps.mp4",
+    "totalBytes": 10280839,
+    "totalSha256": "48a9c6c3eee152cbd58ce4c532ae9fe367a54c31fda0efad66cbdde6279a65da",
+    "coverFileName": "20261217_switch2_holiday_cover_9x16.png",
+    "cover": {
+      "driveId": "12j3JdC-mcG6RvP1doe9w4jzsUNz0Vw7y",
+      "expectedBytes": 1053666,
+      "expectedSha": "d30dbc204346a57319af581b181984e2aca384b5337e260a2184b5c25d5f6875"
+    },
+    "slices": [
+      {
+        "driveId": "1cA1jNQSfggj0j_IK9yVzGL91JLK4SHH3",
+        "expectedBytes": 5200000,
+        "expectedSha": "40578531f3d144a64ecab1161e5bd4722d1199bc88a6e4f3d88f4a10846c1a70"
+      },
+      {
+        "driveId": "127_qaXyFBEmT-gcURkYEXm3x9KRMVFfl",
+        "expectedBytes": 5080839,
+        "expectedSha": "6926372d58272238b586083098d6d28fcf0bfa4aef4e6ab18bb5dafc5c1b635d"
+      }
+    ]
+  },
+  {
     "fileName": "dec2026_sub_preed_v4_03_reel_uhd_60fps.mp4",
     "totalBytes": 21180111,
     "totalSha256": "7ffcf803bfb453338b2f9b1a3626cb14e408c28b3c09ab09cd2152e697a967fe",
