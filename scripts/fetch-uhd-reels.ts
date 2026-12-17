@@ -76,6 +76,34 @@ const SUB_HERO_IMAGES: NamedAssetSpec[] = [
 
 const SUB_TRILOGY_REELS: TrilogyReelSpec[] = [
   {
+    "fileName": "20261218_it_audio_gift_uhd_60fps.mp4",
+    "totalBytes": 15552256,
+    "totalSha256": "454c4831850b47d3b2a255bb9b93af631a91736714136beb1b846cf82246e58d",
+    "coverFileName": "20261218_it_audio_gift_cover_9x16.png",
+    "cover": {
+      "driveId": "1NGQn6mcSrKFoyZGp68gzZbi6Hm754N8_",
+      "expectedBytes": 1695575,
+      "expectedSha": "9d959796c74c6623c1a7aeb854b4d7c3fb2ba7c32636c96d082035a938109a69"
+    },
+    "slices": [
+      {
+        "driveId": "1df24cjPIccEMT2XXWMgD4ijcNtXW6-GQ",
+        "expectedBytes": 5400000,
+        "expectedSha": "d4d802cc9ff589d67e0d90a562a7088eb6af1c78d1bbbc5824ac5ce3bc2e589f"
+      },
+      {
+        "driveId": "1q-9-tCzumjV-hthTfWqFsI605hWb7i5X",
+        "expectedBytes": 5400000,
+        "expectedSha": "d3217fb5eb27f6ca578e364d3d73e92192958e4718a543ec2301074d090e7d13"
+      },
+      {
+        "driveId": "1fZVHnhGfwxhN9Obz-x3hkGsjHVQ3RoTM",
+        "expectedBytes": 4752256,
+        "expectedSha": "18fd60de483e4441b3f679a88b793dd6c388fc08664b437c2f1564c673f9ddce"
+      }
+    ]
+  },
+  {
     "fileName": "20261217_plux_monitor_mouse_uhd_60fps.mp4",
     "totalBytes": 9990664,
     "totalSha256": "51a9610b48ecbf7768a648980e089c128db68985b5e6a839e43593882e7095e9",
@@ -426,6 +454,8 @@ async function preserveExistingLiveAssets(outDir: string): Promise<void> {
     "20261215_holiday_gift_homecafe_uhd_60fps.mp4",
     "20261216_soomgo_homeservice_cover_9x16.png",
     "20261216_soomgo_homeservice_uhd_60fps.mp4",
+    "20261217_plux_monitor_mouse_cover_9x16.png",
+    "20261217_plux_monitor_mouse_uhd_60fps.mp4",
     "20261212_sub_trilogy_status.json",
   ];
   for (const fn of existingFiles) {
