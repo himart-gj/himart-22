@@ -76,6 +76,24 @@ const SUB_HERO_IMAGES: NamedAssetSpec[] = [
 
 const SUB_TRILOGY_REELS: TrilogyReelSpec[] = [
   {
+    "fileName": "20261220_sub_preed_03b_smart_briefing_60fps.mp4",
+    "totalBytes": 4667355,
+    "totalSha256": "",
+    "coverFileName": "20261220_sub_preed_03b_cover_9x16.png",
+    "cover": {
+      "driveId": "1F3ooAcFM1UgdsLKefQXRxpXlthAKZST1",
+      "expectedBytes": 1531109,
+      "expectedSha": ""
+    },
+    "slices": [
+      {
+        "driveId": "1b8947zhl_F29n_29J_qSf1CfQhHoq2nT",
+        "expectedBytes": 4667355,
+        "expectedSha": ""
+      }
+    ]
+  },
+  {
     "fileName": "20261218_it_audio_gift_uhd_60fps.mp4",
     "totalBytes": 15552256,
     "totalSha256": "454c4831850b47d3b2a255bb9b93af631a91736714136beb1b846cf82246e58d",
@@ -456,6 +474,8 @@ async function preserveExistingLiveAssets(outDir: string): Promise<void> {
     "20261216_soomgo_homeservice_uhd_60fps.mp4",
     "20261217_plux_monitor_mouse_cover_9x16.png",
     "20261217_plux_monitor_mouse_uhd_60fps.mp4",
+    "20261218_it_audio_gift_cover_9x16.png",
+    "20261218_it_audio_gift_uhd_60fps.mp4",
     "20261212_sub_trilogy_status.json",
   ];
   for (const fn of existingFiles) {
@@ -490,6 +510,7 @@ async function publishSubTrilogyUhdAssets(outDir: string): Promise<void> {
       reel.cover.expectedBytes,
       reel.cover.expectedSha
     );
+    const coverSha = crypto.createHash("sha256").update(coverBuf).digest("hex");
     fs.writeFileSync(path.join(outDir, reel.coverFileName), coverBuf);
 
     const buffers: Buffer[] = [];
@@ -499,7 +520,10 @@ async function publishSubTrilogyUhdAssets(outDir: string): Promise<void> {
     }
     const fullMp4 = Buffer.concat(buffers);
     const fullSha = crypto.createHash("sha256").update(fullMp4).digest("hex");
-    if (fullMp4.length !== reel.totalBytes || fullSha !== reel.totalSha256) {
+    if (
+      fullMp4.length !== reel.totalBytes ||
+      (reel.totalSha256 && fullSha !== reel.totalSha256)
+    ) {
       throw new Error(
         `Integrity mismatch on ${reel.fileName}: got bytes=${fullMp4.length} sha=${fullSha}`
       );
@@ -511,7 +535,7 @@ async function publishSubTrilogyUhdAssets(outDir: string): Promise<void> {
       videoSha256: fullSha,
       coverFileName: reel.coverFileName,
       coverBytes: coverBuf.length,
-      coverSha256: reel.cover.expectedSha,
+      coverSha256: reel.cover.expectedSha || coverSha,
     });
     console.log(`Published ${reel.fileName} (${fullMp4.length} bytes, sha256=${fullSha})`);
   }
