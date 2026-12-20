@@ -76,6 +76,39 @@ const SUB_HERO_IMAGES: NamedAssetSpec[] = [
 
 const SUB_TRILOGY_REELS: TrilogyReelSpec[] = [
   {
+    "fileName": "20261221_jan_newyear_double_benefit_uhd_60fps.mp4",
+    "totalBytes": 17208984,
+    "totalSha256": "908de611bb81985e13b9bf3dd97c26fc110f758bc20a255d4f137296e0c01404",
+    "coverFileName": "20261221_jan_newyear_double_benefit_cover_9x16.png",
+    "cover": {
+      "driveId": "18JBmoafckVp4iy1pQ_uaI6fx817rqFjm",
+      "expectedBytes": 1452857,
+      "expectedSha": "b7d8d74ed4a765138de56b84b8eb81a9697dfa96cd33cde5233983c99bd277df"
+    },
+    "slices": [
+      {
+        "driveId": "1FMdvTFhE6mEFg8ZPLXy2LtWddjM5bd57",
+        "expectedBytes": 5500000,
+        "expectedSha": "8809eb2a13d238301d770f8772074393007d71e2ef62a5c23c3336487c3479ee"
+      },
+      {
+        "driveId": "1rXT9Dq71DeXoiwVK7csWYz4SrLe7h3IC",
+        "expectedBytes": 5500000,
+        "expectedSha": "0a23da16b877e1c170097472fd720aea8d4103e99a14eee8439091329c2498f4"
+      },
+      {
+        "driveId": "1yr8Rs3z_CS2ai_RCivLZd9n6rfjPeimM",
+        "expectedBytes": 5500000,
+        "expectedSha": "2ab50c68ce01ebac955f3e6d3b4e3779bc686be0733ce72b2d55f81cb884807c"
+      },
+      {
+        "driveId": "1pKDTbWtkxQ6pB6g9LT0xaZ-e8EHnwrMl",
+        "expectedBytes": 708984,
+        "expectedSha": "ba6bf67a88e2b3ba7ef85628f444e28b467d6a5945a02f38b4dfc0b52fe9a5a4"
+      }
+    ]
+  },
+  {
     "fileName": "20261220_sub_preed_03b_smart_briefing_60fps.mp4",
     "totalBytes": 4667355,
     "totalSha256": "",
