@@ -76,6 +76,34 @@ const SUB_HERO_IMAGES: NamedAssetSpec[] = [
 
 const SUB_TRILOGY_REELS: TrilogyReelSpec[] = [
   {
+    "fileName": "20261223_winter_bath_sink_uhd_60fps.mp4",
+    "totalBytes": 11466581,
+    "totalSha256": "fbc04bfdc4ce3a7c9a292b815e5260b6672b14da18ee6b2650276216e66ea47a",
+    "coverFileName": "20261223_winter_bath_sink_cover_9x16.png",
+    "cover": {
+      "driveId": "1LGDrH6PQLWBKwMmHyzwjbEWDec52dB_L",
+      "expectedBytes": 1595110,
+      "expectedSha": "60ec05a321d8f86622265d215e8d9a59a4df0bc6ffd9039564d344294a5658ec"
+    },
+    "slices": [
+      {
+        "driveId": "100ncZ0Jl-fmi07xh1ZVTwciBQ8_ewJka",
+        "expectedBytes": 4194304,
+        "expectedSha": "3d727403168037ea77e7540129cbc1b0ad0f72c645140b0bc0ff653692a9f6ab"
+      },
+      {
+        "driveId": "1T-b0QVXLvJ_sHFQmLdTzUjWwXvCOdVmz",
+        "expectedBytes": 4194304,
+        "expectedSha": "27ede622067dd52f3543eddaa2e6ca8ddf5cfe283d25707c6667fbefc93a2579"
+      },
+      {
+        "driveId": "1mctBnXLUANVRKqid6-vl4WYqiPU-N-b0",
+        "expectedBytes": 3077973,
+        "expectedSha": "af4be51604c11d3be89d23f292c638683cb56b48d5cd1fa58e3294641da2f793"
+      }
+    ]
+  },
+  {
     "fileName": "20261222_custom_cabinet_uhd_60fps.mp4",
     "totalBytes": 17944509,
     "totalSha256": "2e80df56c16436e4a01735378f4c78d69886686842f8f0f7fcd58aacd0ede297",
