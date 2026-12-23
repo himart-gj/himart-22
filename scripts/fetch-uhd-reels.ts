@@ -76,6 +76,29 @@ const SUB_HERO_IMAGES: NamedAssetSpec[] = [
 
 const SUB_TRILOGY_REELS: TrilogyReelSpec[] = [
   {
+    "fileName": "20261225_yearend_3hero_uhd_60fps.mp4",
+    "totalBytes": 7559882,
+    "totalSha256": "14da4f1de1c8dcc6b40693b6b38e65f485a116154a6bbc6cf161761db9bb6fd8",
+    "coverFileName": "20261225_yearend_3hero_cover_9x16.png",
+    "cover": {
+      "driveId": "1ONvEmDMSvrHNgpuFKnv6W1XYihXijEpC",
+      "expectedBytes": 519800,
+      "expectedSha": "99345a5e729f6da8c05d42cdd1a467281be8568c018b7171fb5a813f5c648ee2"
+    },
+    "slices": [
+      {
+        "driveId": "11Vp6kIjur2vf99a2YPlki7TafMdbWUYz",
+        "expectedBytes": 3779941,
+        "expectedSha": "90e76a319498cd4fc09920db762c293a03494d31d6b9ffab5ff52873eef69803"
+      },
+      {
+        "driveId": "1u-AnVNw8uv6gLruRb_MmNH_QhD7o9Dif",
+        "expectedBytes": 3779941,
+        "expectedSha": "e3b0685c3fc8f8ebec488b2385b37e65791bcf1f059268dd0d92718bd80989bc"
+      }
+    ]
+  },
+  {
     "fileName": "20261224_kinetic_poster_double_fair_uhd_60fps.mp4",
     "totalBytes": 17907039,
     "totalSha256": "07b096c0fe666e277293f8f872ff648e1e3a437a7b77caacd7842672c4a1f54e",
