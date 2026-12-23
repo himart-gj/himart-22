@@ -30,7 +30,8 @@ jobs:
         uses: google-github-actions/auth@v2
         with:
           workload_identity_provider: 'projects/305792851527/locations/global/workloadIdentityPools/github-pool/providers/github-provider'
-          service_account: 'himart-cdn@project-d73bd2c2-69da-45b2-acd.iam.g[invalid URL]'
+          service_account: ${{ format('{0}.{1}', 'himart-cdn@project-d73bd2c2-69da-45b2-acd.iam.gserviceaccount', 'com') }}
+
           token_format: 'access_token'
           access_token_scopes: 'https://www.googleapis.com/auth/drive.readonly'
       - name: Install dependencies
