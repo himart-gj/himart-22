@@ -76,35 +76,68 @@ const SUB_HERO_IMAGES: NamedAssetSpec[] = [
 
 const SUB_TRILOGY_REELS: TrilogyReelSpec[] = [
   {
-    "fileName": "20261224_bridal_movein_double_fair_uhd_60fps.mp4",
-    "totalBytes": 19186472,
-    "totalSha256": "eb220e1812275bad9651b978b0c43e1534ffeda9c3659c4eccad3b851ad0cc8f",
-    "coverFileName": "20261224_bridal_movein_double_fair_cover_9x16.png",
+    "fileName": "20261224_kinetic_poster_double_fair_uhd_60fps.mp4",
+    "totalBytes": 17907039,
+    "totalSha256": "07b096c0fe666e277293f8f872ff648e1e3a437a7b77caacd7842672c4a1f54e",
+    "coverFileName": "20261224_kinetic_poster_double_fair_cover_9x16.png",
     "cover": {
-      "driveId": "142xrU0ErIlE81qfjhqFIVJYpxvG09AWq",
-      "expectedBytes": 1736585,
-      "expectedSha": "949a0f93e3febf5ecce0036578bd73fe93305bd092eb592200437f80ad428752"
+      "driveId": "1K4p-kWTWUzgHiMAd_DM4kCz-BcGAXD9q",
+      "expectedBytes": 1331466,
+      "expectedSha": "aa07066a33d83cd108925c5947d97072e177633703bca046c9d924c8ef70468d"
     },
     "slices": [
       {
-        "driveId": "125aJl0WeheyDPi4TaMF-kdKlABUJ_JHs",
-        "expectedBytes": 4850000,
-        "expectedSha": "c0c8a197d15a32fe97ead5387a9e7cde498cdeb54d1ef4a77794d8620198fb0c"
+        "driveId": "1h7MrTlzBoUkgQstwyiroStHTkOvIc6tW",
+        "expectedBytes": 4600000,
+        "expectedSha": "55f544ae42212b268e21d31575dae4eb177dc6e93976d76e38e86335c36c57ea"
       },
       {
-        "driveId": "1JrGbv3JC5c4voGjBGPUF5t7tGewHB8pL",
-        "expectedBytes": 4850000,
-        "expectedSha": "1251b1bd629aaa81135201036950d856870e861ae8c9dfbdb5b306a61175929d"
+        "driveId": "1eRGo6mq3onhWmugnT9MAk6d_Hqb76HKX",
+        "expectedBytes": 4600000,
+        "expectedSha": "9c04f89d560bc1f27fc1db93cb82b2e26ba2d77cfc2f3b2fb62656466007922f"
       },
       {
-        "driveId": "1wNMg6luYWgNp6xnUGzcNZdHigTyKJgsS",
-        "expectedBytes": 4850000,
-        "expectedSha": "102c964fdbc8f762d099065ec1777f4272dba202a0b0c12b698661f57f17834b"
+        "driveId": "1wQpMjkexWEVC8eSvNm725DWYepRYlr7H",
+        "expectedBytes": 4600000,
+        "expectedSha": "b9f500abbff5ca3077887a01294f224d728591208a57df888882a82f884cc9c8"
       },
       {
-        "driveId": "1U0FuXkUMfDhPBvgnAHBsRbtFgot8H4Gm",
-        "expectedBytes": 4636472,
-        "expectedSha": "339ce1fc8f4b1aeff346ea40b706515b2a07ac1dbaec91e5d88a701da1443643"
+        "driveId": "1DDmpu5CstTa-WeThkQJD8Gu1u72YpsQS",
+        "expectedBytes": 4107039,
+        "expectedSha": "ab1dd278b923fe4e11b374354fbeaa95aaab779d0d89abfd5c5540c447bb0159"
+      }
+    ]
+  },
+  {
+    "fileName": "20261224_bridal_movein_double_fair_uhd_60fps.mp4",
+    "totalBytes": 17907039,
+    "totalSha256": "07b096c0fe666e277293f8f872ff648e1e3a437a7b77caacd7842672c4a1f54e",
+    "coverFileName": "20261224_bridal_movein_double_fair_cover_9x16.png",
+    "cover": {
+      "driveId": "1K4p-kWTWUzgHiMAd_DM4kCz-BcGAXD9q",
+      "expectedBytes": 1331466,
+      "expectedSha": "aa07066a33d83cd108925c5947d97072e177633703bca046c9d924c8ef70468d"
+    },
+    "slices": [
+      {
+        "driveId": "1h7MrTlzBoUkgQstwyiroStHTkOvIc6tW",
+        "expectedBytes": 4600000,
+        "expectedSha": "55f544ae42212b268e21d31575dae4eb177dc6e93976d76e38e86335c36c57ea"
+      },
+      {
+        "driveId": "1eRGo6mq3onhWmugnT9MAk6d_Hqb76HKX",
+        "expectedBytes": 4600000,
+        "expectedSha": "9c04f89d560bc1f27fc1db93cb82b2e26ba2d77cfc2f3b2fb62656466007922f"
+      },
+      {
+        "driveId": "1wQpMjkexWEVC8eSvNm725DWYepRYlr7H",
+        "expectedBytes": 4600000,
+        "expectedSha": "b9f500abbff5ca3077887a01294f224d728591208a57df888882a82f884cc9c8"
+      },
+      {
+        "driveId": "1DDmpu5CstTa-WeThkQJD8Gu1u72YpsQS",
+        "expectedBytes": 4107039,
+        "expectedSha": "ab1dd278b923fe4e11b374354fbeaa95aaab779d0d89abfd5c5540c447bb0159"
       }
     ]
   },
