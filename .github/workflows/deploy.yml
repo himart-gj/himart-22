@@ -5,14 +5,11 @@ on:
     branches: ["main", "master"]
   workflow_dispatch:
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
-# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
 concurrency:
   group: "pages"
   cancel-in-progress: false
@@ -28,12 +25,48 @@ jobs:
         with:
           node-version: 22
           cache: 'npm'
+      - name: Authenticate Google Drive
+        id: gauth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: 'projects/305792851527/locations/global/workloadIdentityPools/github-pool/providers/github-provider'
+          service_account: 'himart-cdn@project-d73bd2c2-69da-45b2-acd.iam.g[invalid URL]'
+          token_format: 'access_token'
+          access_token_scopes: 'https://www.googleapis.com/auth/drive.readonly'
       - name: Install dependencies
         run: npm ci
       - name: Typecheck
         run: npm run lint
       - name: Build for GitHub Pages
-        run: npm run build:pages
+        env:
+          GDRIVE_ACCESS_TOKEN: ${{ steps.gauth.outputs.access_token }}
+        run: |
+          cat << 'CJS' > /tmp/gdrive-auth.cjs
+          const origFetch = globalThis.fetch;
+          if (typeof origFetch === "function") {
+            globalThis.fetch = async (input, init) => {
+              try {
+                const u = typeof input === "string" ? input : input instanceof URL ? input.toString() : input?.url || "";
+                const tok = process.env.GDRIVE_ACCESS_TOKEN;
+                if (tok && u.includes("google") && u.includes("export=download")) {
+                  const id = new URL(u).searchParams.get("id");
+                  if (id) {
+                    const api = "https://www.googleapis.com/drive/v3/files/" + encodeURIComponent(id) + "?alt=media&supportsAllDrives=true";
+                    const res = await origFetch(api, {
+                      headers: { Authorization: "Bearer " + tok },
+                      redirect: "follow"
+                    });
+                    if (res.ok) return res;
+                  }
+                }
+              } catch (e) {
+                console.warn("[gdrive-auth]", e?.message || e);
+              }
+              return origFetch(input, init);
+            };
+          }
+          CJS
+          NODE_OPTIONS="--require /tmp/gdrive-auth.cjs" npm run build:pages
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
@@ -42,7 +75,6 @@ jobs:
   deploy:
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     needs: build
     runs-on: ubuntu-latest
     name: Deploy
